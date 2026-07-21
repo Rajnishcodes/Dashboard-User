@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login";
 
@@ -25,7 +25,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import RoleRoute from "./components/RoleRoute";
 import { AuthProvider } from "./context/AuthContext";
 
-// Pages an Admin should NOT be able to open (Super Admin + regular User only)
+// Pages an Admin should NOT be able to open
 const RESTRICTED_FROM_ADMIN = ["superadmin", "user"];
 
 // Only Super Admin can create new accounts
@@ -36,8 +36,12 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Public */}
+          {/* Redirect Root URL */}
+          <Route path="/" element={<Navigate to="/login" replace />} />
+
+          {/* Public Routes */}
           <Route path="/login" element={<Login />} />
+
           <Route
             path="/register"
             element={
@@ -48,11 +52,12 @@ function App() {
               </ProtectedRoute>
             }
           />
+
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/verify-email" element={<VerifyEmailPage />} />
 
-          {/* Protected — share Header + Sidebar layout */}
+          {/* Protected Layout */}
           <Route
             element={
               <ProtectedRoute>
@@ -60,13 +65,16 @@ function App() {
               </ProtectedRoute>
             }
           >
-            {/* Allowed for ALL logged-in roles (Super Admin, Admin, User) */}
+            {/* Default page after login */}
+            <Route index element={<Navigate to="/dashboard" replace />} />
+
+            {/* Accessible to all authenticated users */}
             <Route path="/meetings" element={<MeetingsPage />} />
             <Route path="/tasks" element={<Task />} />
             <Route path="/notes" element={<Notes />} />
             <Route path="/onedrive" element={<Onedrive />} />
 
-            {/* Restricted from Admin */}
+            {/* Restricted Pages */}
             <Route
               path="/dashboard"
               element={
@@ -75,6 +83,7 @@ function App() {
                 </RoleRoute>
               }
             />
+
             <Route
               path="/calendar"
               element={
@@ -83,6 +92,7 @@ function App() {
                 </RoleRoute>
               }
             />
+
             <Route
               path="/contacts"
               element={
@@ -91,6 +101,7 @@ function App() {
                 </RoleRoute>
               }
             />
+
             <Route
               path="/documents"
               element={
@@ -99,6 +110,7 @@ function App() {
                 </RoleRoute>
               }
             />
+
             <Route
               path="/reminders"
               element={
@@ -107,6 +119,7 @@ function App() {
                 </RoleRoute>
               }
             />
+
             <Route
               path="/settings"
               element={
@@ -115,6 +128,7 @@ function App() {
                 </RoleRoute>
               }
             />
+
             <Route
               path="/profile"
               element={
@@ -123,6 +137,7 @@ function App() {
                 </RoleRoute>
               }
             />
+
             <Route
               path="/accountsettings"
               element={
@@ -132,6 +147,9 @@ function App() {
               }
             />
           </Route>
+
+          {/* Catch-all Route */}
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
