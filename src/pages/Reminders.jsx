@@ -21,7 +21,7 @@ import {
 import "../styles/Dashboard.css";
 import "../styles/Reminders.css";
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 // Visuals per category — icon, color, label. This drives the badge
 // shown on every reminder card, and the toggle panel labels.

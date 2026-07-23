@@ -27,7 +27,7 @@ import "../styles/Dashboard.css";
 import "../styles/MeetingsPage.css";
 import { useAuth } from "../context/AuthContext";
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const PLATFORMS = [
   { id: "zoom",  name: "Zoom",            short: "Z", color: "#2D8CFF" },
